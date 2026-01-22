@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attention Detection System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Real-Time Attention Detection System</h1>
+            <p>Monitor attention levels in online learning environments</p>
+        </header>
+
+        <div class="main-content">
+            <div class="video-section">
+                <div class="video-container">
+                    <video id="videoElement" autoplay playsinline></video>
+                    <canvas id="canvas"></canvas>
+                </div>
+                
+                <div class="controls">
+                    <button id="startBtn" class="btn btn-primary">Start Detection</button>
+                    <button id="stopBtn" class="btn btn-secondary" disabled>Stop Detection</button>
+                </div>
+
+                <div class="status-indicator">
+                    <div class="status-item">
+                        <span class="status-label">Camera Status:</span>
+                        <span id="cameraStatus" class="status-value">Not Started</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Detection Status:</span>
+                        <span id="detectionStatus" class="status-value">Inactive</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="stats-card">
+                    <h3>Attention Statistics</h3>
+                    <div class="stat-item">
+                        <label>Current State:</label>
+                        <span id="currentState" class="state-badge neutral">N/A</span>
+                    </div>
+                    <div class="stat-item">
+                        <label>Faces Detected:</label>
+                        <span id="facesCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <label>Attention Score:</label>
+                        <div class="progress-bar">
+                            <div id="attentionBar" class="progress-fill"></div>
+                        </div>
+                        <span id="attentionScore">0%</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>How It Works</h3>
+                    <ul>
+                        <li><strong>Green Box:</strong> Person is attentive (looking at screen)</li>
+                        <li><strong>Red Box:</strong> Person is not listening (looking away)</li>
+                        <li>Detection based on head pose and eye gaze direction</li>
+                        <li>Real-time analysis using computer vision</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Privacy Notice</h3>
+                    <p>This application processes video locally in your browser. No video data is stored or transmitted to any server.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load face-api.js from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
